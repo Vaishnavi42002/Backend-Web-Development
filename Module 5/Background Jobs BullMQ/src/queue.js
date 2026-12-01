@@ -20,6 +20,7 @@ const emailQueue = new Queue('email', {
     }
   }
 });
+//addedd
 
 // Export queue and connection
 module.exports = {
