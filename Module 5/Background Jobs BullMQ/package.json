@@ -8,9 +8,10 @@
     "test": "node tests/run.js"
   },
   "dependencies": {
-    "bullmq": "^5.1.1",
-    "dotenv": "^16.4.1",
+    "bullmq": "^5.81.6",
+    "dotenv": "^16.6.1",
     "express": "^4.18.2",
+    "ioredis": "^6.1.0",
     "nodemailer": "^6.9.8"
   }
 }

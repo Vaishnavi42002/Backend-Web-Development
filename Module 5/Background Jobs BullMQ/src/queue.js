@@ -1,14 +1,28 @@
+
 'use strict';
 
-// ─── YOUR FILE, implement this ───────────────────────────────────────────────
-// Create a BullMQ Queue named 'email' with a Redis connection.
-// Export { emailQueue, connection } so the worker and routes can use them.
-//
-// Redis connection: use process.env.REDIS_HOST (default 'localhost')
-//                       process.env.REDIS_PORT (default 6379)
+const { Queue } = require('bullmq');
 
-// TODO: implement
-const emailQueue = null;
-const connection = null;
+// Redis connection configuration
+const connection = {
+  host: process.env.REDIS_HOST || 'localhost',
+  port: Number(process.env.REDIS_PORT) || 6379
+};
 
-module.exports = { emailQueue, connection };
+// Create a queue named email
+const emailQueue = new Queue('email', {
+  connection,
+  defaultJobOptions: {
+    attempts: 3,
+    backoff: {
+      type: 'exponential',
+      delay: 1000
+    }
+  }
+});
+
+// Export queue and connection
+module.exports = {
+  emailQueue,
+  connection
+};
